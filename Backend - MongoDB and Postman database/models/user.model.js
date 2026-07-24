@@ -14,6 +14,19 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    phone: {
+      type: String,
+      default: "",
+    },
+    age: {
+      type: Number,
+      default: null,
+    },
+    gender: {
+      type: String,
+      default: "",
+      enum: ["", "Male", "Female", "Other"],
+    },
     cartItems: { type: Object, default: {} },
   },
   { minimize: false }

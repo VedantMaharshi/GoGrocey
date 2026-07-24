@@ -65,6 +65,19 @@ const AppContextProvider = ({ children }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [addresses, setAddresses] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedDarkMode = localStorage.getItem("darkMode");
+    return savedDarkMode !== null ? JSON.parse(savedDarkMode) : false;
+  });
+
+  // Dark mode toggle function
+  const toggleDarkMode = () => {
+    setDarkMode(prev => {
+      const newValue = !prev;
+      localStorage.setItem("darkMode", JSON.stringify(newValue));
+      return newValue;
+    });
+  };
 
   const fetchProducts = async () => {
     try {
@@ -334,6 +347,8 @@ const AppContextProvider = ({ children }) => {
     orders,
     fetchOrders,
     placeOrder,
+    darkMode,
+    toggleDarkMode,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

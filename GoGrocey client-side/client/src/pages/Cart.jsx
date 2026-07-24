@@ -97,29 +97,29 @@ const Cart = () => {
   return products.length > 0 && cartItems ? (
     <div className="flex flex-col md:flex-row py-16 max-w-6xl w-full px-6 mx-auto">
       <div className="flex-1 max-w-4xl">
-        <h1 className="text-3xl font-medium mb-6">
-          Shopping Cart <span className="text-sm text-indigo-500">{cartCount()} Items</span>
+        <h1 className="text-3xl font-medium mb-6 text-white dark:text-black">
+          Shopping Cart <span className="text-sm text-indigo-500 dark:text-indigo-500">{cartCount()} Items</span>
         </h1>
 
-        <div className="grid grid-cols-[2fr_1fr_1fr] text-gray-500 text-base font-medium pb-3">
+        <div className="grid grid-cols-[2fr_1fr_1fr] text-gray-600 dark:text-black-300 text-base font-medium pb-3">
           <p className="text-left">Product Details</p>
           <p className="text-center">Subtotal</p>
           <p className="text-center">Action</p>
         </div>
 
         {cartArray.map((product, index) => (
-          <div key={product._id || index} className="grid grid-cols-[2fr_1fr_1fr] text-gray-500 items-center text-sm md:text-base font-medium pt-3">
+          <div key={product._id || index} className="grid grid-cols-[2fr_1fr_1fr] text-white dark:text-black items-center text-sm md:text-base font-medium pt-3">
             <div className="flex items-center md:gap-6 gap-3">
-              <div onClick={() => { navigate(`/product/${product.category.toLowerCase()}/${product._id}`); scrollTo(0, 0); }} className="cursor-pointer w-24 h-24 flex items-center justify-center border border-gray-300 rounded overflow-hidden">
+              <div onClick={() => { navigate(`/product/${product.category.toLowerCase()}/${product._id}`); scrollTo(0, 0); }} className="cursor-pointer w-24 h-24 flex items-center justify-center border border-gray-300 dark:border-gray-600 rounded overflow-hidden">
                 <img className="max-w-full h-full object-cover" src={product.image[0]} alt={product.name} />
               </div>
               <div>
-                <p className="hidden md:block font-semibold">{product.name}</p>
-                <div className="font-normal text-gray-500/70">
+                <p className="hidden md:block font-semibold text-white dark:text-black">{product.name}</p>
+                <div className="font-normal text-white dark:text-black">
                   <p>weight: <span>{product.weight || "N/A"}</span></p>
                   <div className="flex items-center gap-2">
                     <p>Qty:</p>
-                    <select onChange={(e) => updateCartItem(product._id, Number(e.target.value))} value={cartItems[product._id]} className="outline-none">
+                    <select onChange={(e) => updateCartItem(product._id, Number(e.target.value))} value={cartItems[product._id]} className="outline-none bg-white dark:bg-gray-700 text-white dark:text-white border border-gray-300 dark:border-gray-600">
                       {Array(cartItems[product._id] > 9 ? cartItems[product._id] : 9).fill("").map((_, optionIndex) => (
                         <option key={optionIndex} value={optionIndex + 1}>{optionIndex + 1}</option>
                       ))}
@@ -137,7 +137,7 @@ const Cart = () => {
           </div>
         ))}
 
-        <button onClick={() => { navigate('/products'); scrollTo(0, 0); }} className="group cursor-pointer flex items-center mt-8 gap-2 text-indigo-500 font-medium">
+        <button onClick={() => { navigate('/products'); scrollTo(0, 0); }} className="group cursor-pointer flex items-center mt-8 gap-2 text-indigo-500 dark:text-blue-600 font-medium">
           <svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14.09 5.5H1M6.143 10 1 5.5 6.143 1" stroke="#615fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -145,56 +145,56 @@ const Cart = () => {
         </button>
       </div>
 
-      <div className="max-w-[360px] w-full bg-gray-100/40 p-5 max-md:mt-16 border border-gray-300/70">
-        <h2 className="text-xl md:text-xl font-medium">Order Summary</h2>
-        <hr className="border-gray-300 my-5" />
+      <div className="max-w-[360px] w-full bg-gray-100/40 dark:bg-gray-800 p-5 max-md:mt-16 border border-gray-300/70 dark:border-gray-700">
+        <h2 className="text-xl md:text-xl font-medium text-white dark:text-white">Order Summary</h2>
+        <hr className="border-gray-300 dark:border-gray-700 my-5" />
 
         <div className="mb-6">
-          <p className="text-sm font-medium uppercase">Delivery Address</p>
+          <p className="text-sm font-medium uppercase text-white dark:text-white">Delivery Address</p>
           <div className="relative flex justify-between items-start mt-2">
-            <p className="text-gray-500 text-sm">
+            <p className="text-white dark:text-white text-sm">
               {selectedAddress ? `${selectedAddress.street}, ${selectedAddress.city}, ${selectedAddress.state}, ${selectedAddress.country}` : "No address found"}
             </p>
-            <button onClick={() => setShowAddress(!showAddress)} className="text-indigo-500 hover:underline cursor-pointer text-sm">Change</button>
+            <button onClick={() => setShowAddress(!showAddress)} className="text-indigo-500 hover:underline cursor-pointer text-sm text-indigo-600 dark:text-indigo-400">ADD</button>
             {showAddress && (
-              <div className="absolute top-12 py-1 bg-white border border-gray-300 text-sm w-full z-10">
+              <div className="absolute top-12 py-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-sm w-full z-10">
                 {addressList.length > 0 ? (
                   <>
                     {addressList.map((item, index) => (
-                      <p key={item._id || index} onClick={() => { setSelectedAddress(item); setShowAddress(false); }} className="text-gray-500 p-2 hover:bg-gray-100 cursor-pointer">
+                      <p key={item._id || index} onClick={() => { setSelectedAddress(item); setShowAddress(false); }} className="text-gray-600 dark:text-gray-300 p-2 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer">
                         {item.street}, {item.city}, {item.state}, {item.country}
                       </p>
                     ))}
-                    <p onClick={() => { setShowAddress(false); navigate('/add-address'); }} className="text-indigo-500 p-2 hover:bg-indigo-500/10 text-center cursor-pointer">Add Address</p>
+                    <p onClick={() => { setShowAddress(false); navigate('/add-address'); }} className="text-indigo-500 dark:text-indigo-400 p-2 hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-center cursor-pointer">Add Address</p>
                   </>
                 ) : (
-                  <p onClick={() => navigate('/add-address')} className="text-indigo-500 p-2 hover:bg-indigo-500/10 text-center cursor-pointer">Add Address</p>
+                  <p onClick={() => navigate('/add-address')} className="text-indigo-500 dark:text-indigo-400 p-2 hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-center cursor-pointer">Add Address</p>
                 )}
               </div>
             )}
           </div>
 
-          <p className="text-sm font-medium uppercase mt-6">Payment Method</p>
+          <p className="text-sm font-medium uppercase mt-6 text-gray-700 dark:text-white">Payment Method</p>
 
-          <select onChange={(e) => setPaymentOption(e.target.value)} className="w-full border border-gray-300 bg-white px-3 py-2 mt-2 outline-none">
+          <select onChange={(e) => setPaymentOption(e.target.value)} className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white px-3 py-2 mt-2 outline-none">
             <option value="COD">Cash On Delivery</option>
             <option value="Online">Online Payment</option>
           </select>
         </div>
 
-        <hr className="border-gray-300" />
+        <hr className="border-gray-300 dark:border-gray-700" />
 
-        <div className="text-gray-500 mt-4 space-y-2">
+        <div className="text-gray-600 dark:text-white mt-4 space-y-2">
           <p className="flex justify-between">
             <span>Price</span><span>₹{totalCartAmount()}</span>
           </p>
           <p className="flex justify-between">
-            <span>Shipping Fee</span><span className="text-green-600">Free</span>
+            <span>Shipping Fee</span><span className="text-green-600 dark:text-green-400">Free</span>
           </p>
           <p className="flex justify-between">
             <span>Tax (2%)</span><span>₹{(totalCartAmount() * 2) / 100}</span>
           </p>
-          <p className="flex justify-between text-lg font-medium mt-3">
+          <p className="flex justify-between text-lg font-medium mt-3 text-gray-800 dark:text-white">
             <span>Total Amount:</span><span>₹{totalCartAmount() + (totalCartAmount() * 2) / 100}</span>
           </p>
         </div>

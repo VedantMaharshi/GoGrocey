@@ -13,7 +13,9 @@ const Navbar = () => {
         setShowUserLogin,
         cartCount,
         searchQuery,
-        setSearchQuery
+        setSearchQuery,
+        darkMode,
+        toggleDarkMode
     } = useContext(AppContext);
     useEffect(() => {
         if (searchQuery.length > 0) {
@@ -42,17 +44,22 @@ const Navbar = () => {
 
                 <div onClick={() => navigate('/cart')} className="relative cursor-pointer">
                    <img src={assets.cart_icon} alt="" className="w-6.5 h-6.5" />
-                    <button className="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full">{cartCount()}</button>
+                    <button className="absolute -top-2 -right-3 text-xs text-white bg-black w-[18px] h-[18px] rounded-full">{cartCount()}</button>
                 </div>
 
                 {user ? (
                     <>
                      <div className='relative group'>
                         <img src={assets.profile_icon} alt="" className="w-10" />
-                        <ul className='hidden group-hover:block absolute top-10 right-0 bg-white shadow-md rounded-md border border-gray-300 py-2 z-40 text-sm w-30'>
+                        <ul className='hidden group-hover:block absolute top-10 right-0 bg-white shadow-md rounded-md border border-gray-300 py-2 z-40 text-sm w-40'>
+                            <li onClick={() => navigate('/my-profile')} 
+                            className='p-2.5 cursor-pointer hover:bg-gray-100'>My Profile</li>
                             <li onClick={() => navigate('/my-orders')} 
-                            className='p-1.5 cursor-pointer'>My Orders</li>
-                            <li onClick={logoutUser} className='p-1.5 cursor-pointer'>Logout</li>
+                            className='p-2.5 cursor-pointer hover:bg-gray-100'>My Orders</li>
+                            <li onClick={toggleDarkMode} className='p-2.5 cursor-pointer hover:bg-gray-100'>
+                              {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+                            </li>
+                            <li onClick={logoutUser} className='p-2.5 cursor-pointer hover:bg-gray-100'>Logout</li>
                         </ul>
                         </div>
                     </>
@@ -81,10 +88,15 @@ const Navbar = () => {
                     <>
                      <div className='relative group'>
                         <img src={assets.profile_icon} alt="" className="w-10" />
-                        <ul className='hidden group-hover:block absolute top-10 right-0 bg-white shadow-md rounded-md border border-gray-300 py-2 z-40 text-sm w-30'>
+                        <ul className='hidden group-hover:block absolute top-10 right-0 bg-white shadow-md rounded-md border border-gray-300 py-2 z-40 text-sm w-40'>
+                            <li onClick={() => navigate('/my-profile')} 
+                            className='p-2.5 cursor-pointer hover:bg-gray-100'>My Profile</li>
                             <li onClick={() => navigate('/my-orders')} 
-                            className='p-1.5 cursor-pointer'>My Orders</li>
-                            <li onClick={logoutUser} className='p-1.5 cursor-pointer'>Logout</li>
+                            className='p-2.5 cursor-pointer hover:bg-gray-100'>My Orders</li>
+                            <li onClick={toggleDarkMode} className='p-2.5 cursor-pointer hover:bg-gray-100'>
+                              {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+                            </li>
+                            <li onClick={logoutUser} className='p-2.5 cursor-pointer hover:bg-gray-100'>Logout</li>
                         </ul>
                         </div>
                     </>

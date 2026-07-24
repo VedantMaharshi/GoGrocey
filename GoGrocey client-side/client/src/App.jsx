@@ -12,6 +12,7 @@ import './App.css';
 import Navbar from "./components/Navbar";
 import { AppContext } from "./context/AppContext";
 import MyOrders from "./pages/MyOrders";
+import MyProfile from "./pages/MyProfile";
 import Auth from "./models/Auth";
 import ProductCategory from "./pages/ProductCategory";
 import Footer from "./components/Footer";
@@ -41,13 +42,22 @@ function LandingApp() {
 }
 
 const MainApp = () => {
-  const {isSeller,showUserLogin}=useContext(AppContext);
+  const {isSeller,showUserLogin, darkMode}=useContext(AppContext);
   const location = useLocation();
   const isSellerPath=location.pathname.includes("seller");
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // Apply or remove dark mode class to body
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
 
   return (
     <div className="text-default min-h-screen">
@@ -64,6 +74,7 @@ const MainApp = () => {
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/my-profile" element={<MyProfile />} />
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/add-address" element={<AddAddress />} />
 

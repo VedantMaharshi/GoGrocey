@@ -11,7 +11,7 @@ const ProductCard = ({ product }) => {
   return (product && (
     <div
       onClick={() => navigate(`/products/${product.category.toLowerCase()}/${product._id}`)}
-      className={`border border-gray-500/20 rounded-md md:px-4 px-3 py-2 bg-white min-w-56 max-w-56 w-full relative
+      className={`border border-gray-500/20 dark:border-gray-600 rounded-md md:px-4 px-3 py-2 bg-white dark:bg-gray-800 min-w-56 max-w-56 w-full relative
         ${outOfStock ? 'opacity-60' : ''}`}
     >
       {/* Out of Stock Badge */}
@@ -30,34 +30,34 @@ const ProductCard = ({ product }) => {
         />
       </div>
 
-      <div className="text-gray-500/60 text-sm">
-        <p>{product.category}</p>
-        <p className="text-gray-700 font-medium text-lg truncate w-full">{product.name}</p>
+      <div className="text-gray-600 dark:text-gray-400 text-sm">
+        <p className="dark:text-gray-400">{product.category}</p>
+        <p className="text-white dark:text-white font-medium text-lg truncate w-full">{product.name}</p>
         <div className="flex items-center gap-0.5">
           {Array(5).fill('').map((_, i) => (
             <img key={i} src={i < 4 ? assets.star_icon : assets.star_dull_icon} alt="rating" className='w-3 md:w-3.5' />
           ))}
-          <p>(4)</p>
+          <p className="text-white dark:text-gray-400">(4)</p>
         </div>
 
         <div className="flex items-end justify-between mt-3">
-          <p className="md:text-xl text-base font-medium text-indigo-500">
-            ₹{product.offerPrice} <span className="text-gray-500/60 md:text-sm text-xs line-through">₹{product.price}</span>
+          <p className="md:text-xl text-base font-medium text-indigo-500 dark:text-indigo-400">
+            ₹{product.offerPrice} <span className="text-white dark:text-white md:text-sm text-xs line-through">₹{product.price}</span>
           </p>
 
-          <div className="text-indigo-500" onClick={(e) => e.stopPropagation()}>
+          <div className="text-indigo-500 dark:text-indigo-400" onClick={(e) => e.stopPropagation()}>
             {outOfStock ? (
               // Out of stock — show disabled button
               <button
                 disabled
-                className="flex items-center justify-center bg-gray-100 border border-gray-300 md:w-[80px] w-[64px] h-[34px] rounded text-gray-400 text-xs font-medium cursor-not-allowed"
+                className="flex items-center justify-center bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 md:w-[80px] w-[64px] h-[34px] rounded text-gray-400 dark:text-gray-500 text-xs font-medium cursor-not-allowed"
               >
                 No Stock
               </button>
             ) : !cartItems[product._id] ? (
               // In stock, not in cart
               <button
-                className="flex items-center justify-center gap-1 bg-indigo-100 border border-indigo-300 md:w-[80px] w-[64px] h-[34px] rounded text-indigo-600 font-medium cursor-pointer"
+                className="flex items-center justify-center gap-1 bg-indigo-100 dark:bg-indigo-900 border border-indigo-300 dark:border-indigo-700 md:w-[80px] w-[64px] h-[34px] rounded text-indigo-600 dark:text-white font-medium cursor-pointer"
                 onClick={() => addToCart(product._id)}
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -67,10 +67,10 @@ const ProductCard = ({ product }) => {
               </button>
             ) : (
               // In stock, already in cart
-              <div className="flex items-center justify-center gap-2 md:w-20 w-16 h-[34px] bg-indigo-500/25 rounded select-none">
-                <button onClick={() => removeFromCart(product._id)} className="cursor-pointer text-md px-2 h-full">-</button>
-                <span className="w-5 text-center">{cartItems[product._id]}</span>
-                <button onClick={() => addToCart(product._id)} className="cursor-pointer text-md px-2 h-full">+</button>
+              <div className="flex items-center justify-center gap-2 md:w-20 w-16 h-[34px] bg-indigo-500/25 dark:bg-indigo-900/50 rounded select-none">
+                <button onClick={() => removeFromCart(product._id)} className="cursor-pointer text-md px-2 h-full text-white dark:text-white">-</button>
+                <span className="w-5 text-center text-white dark:text-white">{cartItems[product._id]}</span>
+                <button onClick={() => addToCart(product._id)} className="cursor-pointer text-md px-2 h-full text-white dark:text-white">+</button>
               </div>
             )}
           </div>

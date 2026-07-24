@@ -40,7 +40,7 @@ const MyOrders = () => {
                   <p className="font-semibold text-gray-800">{new Date(order.createdAt).toLocaleDateString()}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Payment Method</p>
+                  <p className="text-sm text-gray-600 ">Payment Method</p>
                   <p className="font-semibold text-gray-800">{order.paymentType}</p>
                 </div>
                 <div>
@@ -52,7 +52,7 @@ const MyOrders = () => {
               {/* Delivery Address */}
               {order.address && (
                 <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <p className="text-sm font-semibold text-gray-700 mb-2">DELIVERY ADDRESS</p>
+                  <p className="text-sm font-semibold text-gray-800 mb-2">DELIVERY ADDRESS</p>
                   <div className="text-sm text-gray-600">
                     <p className="font-medium">{order.address.firstName} {order.address.lastName}</p>
                     <p>{order.address.street}</p>
@@ -66,7 +66,7 @@ const MyOrders = () => {
 
               {/* Order Items */}
               <div className="mb-6">
-                <p className="text-sm font-semibold text-gray-700 mb-4">ORDER ITEMS</p>
+                <p className="text-sm font-semibold text-gray-800 mb-4">ORDER ITEMS</p>
                 <div className="space-y-4">
                   {order.items.map((item, itemIndex) => (
                     <div key={itemIndex} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg">
@@ -88,8 +88,8 @@ const MyOrders = () => {
 
                       {/* Quantity and Price */}
                       <div className="text-right">
-                        <p className="text-sm text-gray-600">Quantity: <span className="font-semibold text-gray-800">{item.quantity}</span></p>
-                        <p className="text-sm text-gray-600 mt-1">Unit Price: <span className="font-semibold text-gray-800">₹{item.product?.offerPrice || 0}</span></p>
+                        <p className="text-sm text-gray-400">Quantity: <span className="font-semibold text-gray-800">{item.quantity}</span></p>
+                        <p className="text-sm text-gray-400 mt-1">Unit Price: <span className="font-semibold text-gray-800">₹{item.product?.offerPrice || 0}</span></p>
                         <p className="text-lg font-bold text-indigo-600 mt-2">₹{(item.product?.offerPrice || 0) * item.quantity}</p>
                       </div>
                     </div>
@@ -103,11 +103,11 @@ const MyOrders = () => {
                   <div className="w-full md:w-80">
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Subtotal:</span>
+                        <span className="text-gray-400">Subtotal:</span>
                         <span className="text-gray-800 font-medium">₹{Math.round(order.amount / 1.02)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Tax (2%):</span>
+                        <span className="text-gray-400">Tax (2%):</span>
                         <span className="text-gray-800 font-medium">₹{Math.round(order.amount - Math.round(order.amount / 1.02))}</span>
                       </div>
                       <div className="flex justify-between pt-2 border-t border-gray-200">
