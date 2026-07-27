@@ -237,3 +237,129 @@ body, nav, main, footer, .bg-white, input, textarea, select {
     border-right-color: var(--border);
   }
 }
+
+/* Section titles - Light mode: Black, Dark mode: White */
+.section-title {
+  color: black;
+}
+
+html.dark .section-title {
+  color: white;
+}
+
+/* Navbar links - Light mode: Black, Dark mode: White */
+.navbar-link {
+  color: black;
+}
+
+html.dark .navbar-link {
+  color: white;
+}
+
+/* Newsletter heading - Light mode: Black, Dark mode: White */
+.newsletter-heading {
+  color: black;
+}
+
+html.dark .newsletter-heading {
+  color: white;
+}
+
+/* allproducts heading - Light mode: Black, Dark mode: White */
+.allproducts-heading {
+  color: black;
+}
+
+html.dark .allproducts-heading {
+  color: white;
+}
+
+/* shoppingcart heading - Light mode: Black, Dark mode: White */
+.shoppingcart-heading {
+  color: black;
+}
+
+html.dark .shoppingcart-heading {
+  color: white;
+}
+
+/* product detail heading - Light mode: Black, Dark mode: White */
+.proddetails-heading {
+  color: black;
+}
+
+html.dark .proddetails-heading {
+  color: white;
+}
+
+/* subtotal heading - Light mode: Black, Dark mode: White */
+.subtotal-heading {
+  color: black;
+}
+
+html.dark .subtotal-heading {
+  color: white;
+}
+
+/* action heading - Light mode: Black, Dark mode: White */
+.action-heading {
+  color: black;
+}
+
+html.dark .action-heading {
+  color: white;
+}
+
+/* cartprodsubtotal heading - Light mode: Black, Dark mode: White */
+.cartprodsubtotal-heading {
+  color: black;
+}
+
+html.dark .cartprodsubtotal-heading {
+  color: white;
+}
+
+/* allproducts cart name heading - Light mode: Black, Dark mode: White */
+.cartprodname-heading {
+  color: black;
+}
+
+html.dark .cartprodname-heading {
+  color: white;
+}
+
+/* allproducts weight and quantity text heading - Light mode: Black, Dark mode: White */
+.cartprodweightandqtytext-heading {
+  color: black;
+}
+
+html.dark .cartprodweightandqtytext-heading {
+  color: white;
+}
+
+/* myprofile main text heading - Light mode: Black, Dark mode: White */
+.myprofiletext-heading {
+  color: black;
+}
+
+html.dark .myprofiletext-heading {
+  color: white;
+}
+
+/* saved address text heading - Light mode: Black, Dark mode: White */
+.saveaddresstext-heading {
+  color: black;
+}
+
+html.dark .saveaddresstext-heading {
+  color: white;
+}
+
+/* my orders main text heading - Light mode: Black, Dark mode: White */
+.myorderstext-heading {
+  color: black;
+}
+
+html.dark .myorderstext-heading {
+  color: white;
+}

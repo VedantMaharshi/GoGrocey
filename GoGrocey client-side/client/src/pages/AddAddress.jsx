@@ -210,7 +210,7 @@ const AddAddress = () => {
       {/* Saved Addresses Section */}
       {addresses && addresses.length > 0 && (
         <div className="mt-12">
-          <h2 className="text-2xl font-semibold text-gray-700 mb-6">Your Saved Addresses ({addresses.length})</h2>
+          <h2 className="saveaddresstext-heading text-2xl font-semibold mb-6">Your Saved Addresses ({addresses.length})</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {addresses.map((address, index) => (
               <div key={address._id || index} className="bg-white p-4 rounded-lg shadow-md border-l-4 border-indigo-500">

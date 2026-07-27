@@ -1,8 +1,9 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { AppContext } from "../context/AppContext";
+import toast from "react-hot-toast";
 
 const MyProfile = () => {
-  const { user, addresses, navigate } = useContext(AppContext);
+  const { user, setUser, addresses, navigate, axios } = useContext(AppContext);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     name: user?.name || "",
@@ -12,6 +13,19 @@ const MyProfile = () => {
     gender: user?.gender || "",
   });
 
+  // Sync formData whenever user updates
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.name || "",
+        email: user.email || "",
+        phone: user.phone || "",
+        age: user.age || "",
+        gender: user.gender || "",
+      });
+    }
+  }, [user]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -20,9 +34,25 @@ const MyProfile = () => {
     }));
   };
 
-  const handleSave = () => {
-    // TODO: Implement API call to update user profile
-    setIsEditing(false);
+  const handleSave = async () => {
+    try {
+      // Call API to save profile data to backend
+      const response = await axios.post("/api/user/update-profile", {
+        name: formData.name,
+        phone: formData.phone,
+        age: formData.age,
+        gender: formData.gender
+      });
+      
+      if (response.data.success) {
+        setUser(response.data.user);
+        toast.success("Profile updated successfully!");
+        setIsEditing(false);
+      }
+    } catch (error) {
+      const message = error.response?.data?.message || "Failed to update profile";
+      toast.error(message);
+    }
   };
 
   if (!user) {
@@ -35,7 +65,7 @@ const MyProfile = () => {
 
   return (
     <div className="mt-12 pb-16 px-4 md:px-6 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8">MY PROFILE</h1>
+      <h1 className="myprofiletext-heading text-3xl font-bold mb-8">MY PROFILE</h1>
 
       {/* Profile Information Section */}
       <div className="bg-white border border-gray-300 rounded-lg p-8 shadow-sm mb-8">

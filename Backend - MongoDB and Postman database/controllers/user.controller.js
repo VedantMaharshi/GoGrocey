@@ -140,3 +140,69 @@ export const checkAuth = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
+
+// get full profile data: /api/user/profile
+export const getProfile = async (req, res) => {
+  try {
+    const userId = req.user;
+
+    const user = await User.findById(userId).select("-password");
+    if (!user) {
+      return res
+        .status(404)
+        .json({ message: "User not found", success: false });
+    }
+    res.status(200).json({
+      success: true,
+      user,
+    });
+  } catch (error) {
+    console.error("Error in getProfile:", error);
+    if (error && error.stack) console.error(error.stack);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+// update profile: /api/user/update-profile
+export const updateProfile = async (req, res) => {
+  try {
+    const userId = req.user;
+    const { name, phone, age, gender } = req.body;
+
+    const allowedGenders = ["", "Male", "Female", "Other"];
+    if (gender !== undefined && !allowedGenders.includes(gender)) {
+      return res
+        .status(400)
+        .json({ message: "Invalid gender value", success: false });
+    }
+
+    const updateData = {};
+    if (name !== undefined && name.trim() !== "") updateData.name = name.trim();
+    if (phone !== undefined) updateData.phone = phone;
+    if (age !== undefined) {
+      updateData.age = age === "" || age === null ? null : Number(age);
+    }
+    if (gender !== undefined) updateData.gender = gender;
+
+    const user = await User.findByIdAndUpdate(userId, updateData, {
+      new: true,
+      runValidators: true,
+    }).select("-password");
+
+    if (!user) {
+      return res
+        .status(404)
+        .json({ message: "User not found", success: false });
+    }
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      success: true,
+      user,
+    });
+  } catch (error) {
+    console.error("Error in updateProfile:", error);
+    if (error && error.stack) console.error(error.stack);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};

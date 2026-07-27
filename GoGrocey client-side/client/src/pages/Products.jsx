@@ -19,7 +19,7 @@ const Products = () => {
   
   return (
     <div className='mt-16'>
-      <h1 className='text-3xl lg:text-4xl font-medium'>ALL PRODUCTS</h1>
+      <h1 className='allproducts-heading text-3xl lg:text-4xl font-medium'>ALL PRODUCTS</h1>
       <div className='my-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 items-center justify-center'>
         {
           filteredProducts.filter((product)=>product.inStock !== false).map((product,index)=>(<ProductCard key={index} product={product} />))

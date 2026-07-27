@@ -112,6 +112,21 @@ const AppContextProvider = ({ children }) => {
     }
   };
 
+  const fetchProfileData = async () => {
+    try {
+      const response = await axios.get("/api/user/profile");
+      if (response.data.success) {
+        // Update user with profile data
+        setUser(prev => ({
+          ...prev,
+          ...response.data.user
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching profile data:", error);
+    }
+  };
+
   const registerUser = async ({ name, email, password }) => {
     try {
       const response = await axios.post("/api/user/register", { name, email, password });
@@ -133,6 +148,17 @@ const AppContextProvider = ({ children }) => {
       const response = await axios.post("/api/user/login", { email, password });
       setUser(response.data.user);
       setShowUserLogin(false);
+      
+      // Restore saved cart items after login
+      const savedCart = localStorage.getItem('savedCart');
+      if (savedCart) {
+        setCartItems(JSON.parse(savedCart));
+        toast.success("Cart items restored!");
+      }
+      
+      // Fetch full profile data from backend
+      setTimeout(() => fetchProfileData(), 500);
+      
       toast.success("Login successful");
       fetchAddresses();
       fetchOrders();
@@ -146,6 +172,13 @@ const AppContextProvider = ({ children }) => {
 
   const logoutUser = async () => {
     try {
+      // Save or clear cart items based on what's in the cart
+      if (Object.keys(cartItems).length > 0) {
+        localStorage.setItem('savedCart', JSON.stringify(cartItems));
+      } else {
+        localStorage.removeItem('savedCart'); // Clear if cart is empty
+      }
+      
       await axios.get("/api/user/logout");
       setUser(null);
       setAddresses([]);
@@ -349,6 +382,7 @@ const AppContextProvider = ({ children }) => {
     placeOrder,
     darkMode,
     toggleDarkMode,
+    fetchProfileData,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

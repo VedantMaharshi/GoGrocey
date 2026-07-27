@@ -14,7 +14,7 @@ const MyOrders = () => {
   return (
     <div className="mt-12 pb-16 px-4 md:px-6 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold md:text-3xl mb-8">MY ORDERS</h1>
+        <h1 className="myorderstext-heading text-2xl font-bold md:text-3xl mb-8">MY ORDERS</h1>
       </div>
 
       {!user ? (

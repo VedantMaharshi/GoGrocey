@@ -97,14 +97,14 @@ const Cart = () => {
   return products.length > 0 && cartItems ? (
     <div className="flex flex-col md:flex-row py-16 max-w-6xl w-full px-6 mx-auto">
       <div className="flex-1 max-w-4xl">
-        <h1 className="text-3xl font-medium mb-6 text-white dark:text-black">
+        <h1 className="shoppingcart-heading text-3xl font-medium mb-6 text-white dark:text-black">
           Shopping Cart <span className="text-sm text-indigo-500 dark:text-indigo-500">{cartCount()} Items</span>
         </h1>
 
         <div className="grid grid-cols-[2fr_1fr_1fr] text-gray-600 dark:text-black-300 text-base font-medium pb-3">
-          <p className="text-left">Product Details</p>
-          <p className="text-center">Subtotal</p>
-          <p className="text-center">Action</p>
+          <p className="proddetails-heading text-left">Product Details</p>
+          <p className="subtotal-heading text-center">Subtotal</p>
+          <p className="action-heading text-center">Action</p>
         </div>
 
         {cartArray.map((product, index) => (
@@ -114,8 +114,8 @@ const Cart = () => {
                 <img className="max-w-full h-full object-cover" src={product.image[0]} alt={product.name} />
               </div>
               <div>
-                <p className="hidden md:block font-semibold text-white dark:text-black">{product.name}</p>
-                <div className="font-normal text-white dark:text-black">
+                <p className="cartprodname-heading hidden md:block font-semibold text-white dark:text-black">{product.name}</p>
+                <div className="cartprodweightandqtytext-heading font-normal text-white dark:text-black">
                   <p>weight: <span>{product.weight || "N/A"}</span></p>
                   <div className="flex items-center gap-2">
                     <p>Qty:</p>
@@ -128,7 +128,7 @@ const Cart = () => {
                 </div>
               </div>
             </div>
-            <p className="text-center">₹{product.offerPrice * product.quantity}</p>
+            <p className="cartprodsubtotal-heading text-center">₹{product.offerPrice * product.quantity}</p>
             <button onClick={() => removeFromCart(product._id)} className="cursor-pointer mx-auto">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="m12.5 7.5-5 5m0-5 5 5m5.833-2.5a8.333 8.333 0 1 1-16.667 0 8.333 8.333 0 0 1 16.667 0" stroke="#FF532E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
