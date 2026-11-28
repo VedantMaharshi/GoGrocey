@@ -1,15 +1,18 @@
 import { useContext, useEffect } from "react";
 import { AppContext } from "../context/AppContext";
 import { resolveProductImage } from "../utils/productImage";
+import OrderProgress from "../components/OrderProgress";
 
 const MyOrders = () => {
   const { orders, fetchOrders, user } = useContext(AppContext);
 
   useEffect(() => {
-    if (user) {
-      fetchOrders();
-    }
-  }, [user]);
+    if (!user) return undefined;
+
+    fetchOrders();
+    const refreshInterval = window.setInterval(fetchOrders, 3000);
+    return () => window.clearInterval(refreshInterval);
+  }, [user, fetchOrders]);
 
   return (
     <div className="mt-12 pb-16 px-4 md:px-6 max-w-6xl mx-auto">
@@ -45,9 +48,30 @@ const MyOrders = () => {
                 </div>
                 <div>
                   <p className="text-sm text-gray-600">Order Status</p>
-                  <p className="font-semibold text-green-600">{order.status}</p>
+                  <p className={`font-semibold ${order.status === "Order Cancelled" ? "text-red-600" : "text-green-600"}`}>
+                    {order.status}
+                  </p>
                 </div>
               </div>
+
+              {order.status === "Order Cancelled" && (
+                <p className="mt-4 rounded-md border border-red-300 bg-red-50 p-4 font-bold text-red-700">
+                  Sorry but your order has been cancelled by{" "}
+                  {order.cancelledBy?.name || "the seller"} because the products you have
+                  ordered are out of stock, we are extremely sorry and disappointed about the
+                  problem &amp; inconvenience caused to you. We will recommend you to place the
+                  same order again and our team will make sure that you will get a dedicated
+                  and responsible seller who will provide your essential products to your
+                  doorstep without any further difficulties or delays, or you can also contact
+                  us for further assistance regarding your orders.
+                </p>
+              )}
+
+              <OrderProgress
+                status={order.status}
+                statusHistory={order.statusHistory}
+                createdAt={order.createdAt}
+              />
 
               {/* Delivery Address */}
               {order.address && (

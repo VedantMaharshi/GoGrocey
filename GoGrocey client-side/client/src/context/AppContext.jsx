@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { dummyProducts } from "../assets/assets";
 import { resolveProductImageList } from "../utils/productImage";
@@ -264,7 +264,7 @@ const AppContextProvider = ({ children }) => {
     }
   };
 
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     try {
       const response = await axios.get("/api/order/user");
       if (response.data?.orders) {
@@ -273,7 +273,7 @@ const AppContextProvider = ({ children }) => {
     } catch (error) {
       console.error("Error fetching orders:", error);
     }
-  };
+  }, []);
 
   const placeOrder = async ({ items, addressId }) => {
     try {
